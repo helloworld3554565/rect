@@ -1,0 +1,284 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta http-equiv="X-UA-Compatible" content="ie=edge">
+    <title>تربيع</title>
+</head>
+
+<style type="text/css" media="all">
+body {
+  background: #1534ce;
+}
+#rect {
+        background: black;
+        position: fixed;
+        opacity: 50%;
+        z-index: 4;
+    }
+#setting {
+   display: flex; 
+   width: 200px ;
+   height:100%;
+   background: linear-gradient(135deg, #EADBCF, #D9C7B7, #F2E8D5); ;
+   flex-flow: row;
+
+}
+
+button{
+    background: #4b2dc5;
+    color: #fff;
+    border: none;
+    width: 50px;
+}
+
+#colors {
+    gap: 10px;
+}
+input[type=color]{
+    width: 65px;
+}
+#bot {
+    background: #00ff00;
+    display: grid;
+    grid-template-rows: auto auto auto;
+}
+
+input[type="range"] {
+  width: 180px;
+  accent-color: #00bfff; /* لون الشريط */
+}
+input[type="number"] {
+  width: 65px;
+  accent-color: #00bfff; /* لون الشريط */
+}
+#ranges {
+    display:flex;
+    flex-flow: column;
+   gap: 1px;
+  background:#170a4b;
+  width: 200px;
+}
+#all {
+    display:flex; 
+    flex-flow:row; 
+    width: 100%;
+  margin: auto;
+}
+#wrt {
+    background: #012012;
+    overflow: scroll;
+    width: 70px;
+    display:flex; 
+    flex-flow: column;
+}
+#hello {
+  width: 100%;
+  margin: auto;
+  background-color: #00244f;
+  background-image: 
+    linear-gradient(to right, #fff 1px, transparent 1px),
+    linear-gradient(to bottom, #fff 1px, transparent 1px);
+  background-size: 40px 40px; /* حجم المربعات */
+}
+
+#hct {
+  width: 100%;
+  height: 100vh;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, 40px);
+  grid-template-rows: repeat(auto-fill, 40px);
+}
+#tablo1,#tablo2,#tablo3 {
+  position: fixed;
+  top: 150px;
+  left: 100px;
+  width: 160px;
+  height: 160px; 
+}
+#total {
+  margin: auto;
+  display:flex;
+  flex-flow: column;
+  gap: 0 ;
+}
+  #note {
+display: flex;
+  background: blue;
+    color: white;
+  font-size: 20px;
+    font-weight: bolder;
+    place-content: center 
+  }
+</style>
+<body>
+  <dialog id="tablo1">
+<input type="color" name="clr1" id="clr1" value="" />
+<button id="close1" command="close" commandfor="tablo1">اضافة</button>
+  </dialog>
+ <dialog id="tablo2">
+<input type="color" name="clr2" id="clr2" value="" />
+<input type="color" name="clr3" id="clr3" value="" />
+<button command="close" commandfor="tablo2" id="close2">اضافة</button>
+ </dialog>
+ <dialog id="tablo3">
+  <input type="color" name="" id="clr4">
+  <input type="color" name="" id="clr5">
+  <input type="color" name="" id="clr6"> 
+  <button id="close3" command="close" commandfor="tablo3">اضافة</button>
+ </dialog>
+  <section id="total">
+      <section id="all">
+           <header id="wrt">
+  <label for="wdh" id="nmwdh"></label>
+  <label for="hgt" id="nmgt"></label>
+  <label for="bbb" id="nmtop"></label>  
+  <label for="left" id="nmlft"></label>
+  <label for="rotate" id="nmrot"></label>
+  <label for="index" id="nmindex"></label>
+ </header>
+<header id="setting">
+  <header id="colors">  
+    <button id="color1" onclick="tablo1.showModal()">اللون واحد</button>
+    <button id="color2" onclick="tablo2.showModal()">الونين</button>
+   <button id="color3" onclick="tablo3.showModal()">ثلاثة الوان</button>  
+</header>
+
+<header id="ranges">
+       <input type="range" name="wdh" id="wdh" value="1" max="360" min="1"/>
+    <input type="range" name="hgt" id="hgt" value="1" max="360" min="1" />
+    <input type="range" name="" id="bbb" max="800" min="140">
+  <input type="range" name="" id="left" max="360" min="-360">
+    <input type="range" name="rotate" id="rotate" value="0" max="180" />
+    <input type="range" name="index" id="index" max="4" min="1" />
+</header> 
+   <header id="bot">
+  <button id="cir">دائري</button>  
+  <button id="btn">اضافة</button>
+  <button id="reload" onclick="location.reload()">تحديث</button>
+  <button onclick="print()">طابعة</button>
+   </header>
+</header> 
+</section>
+<section id=note>اختيار اللون يتم بعد اعداد الشكل</section>
+    
+  </section>
+
+      <section id="hello">
+    <header id="hct">
+      <div id="rect">
+         </div>
+  </header>   
+      </section>
+
+
+
+
+ <script type="text/javascript" charset="utf-8"> 
+ nmhgt=document.getElementById("nmgt")
+bbb=document.getElementById("bbb")
+left=document.getElementById("left")
+nmtop=document.getElementById("nmtop")
+ nmlft=document.getElementById("nmlft")
+   cir=document.getElementById("cir")
+ hct=document.getElementById("hct")
+  btn=document.getElementById("btn")
+  clr2=document.getElementById("clr2")
+  rotate=document.getElementById("rotate")
+  index=document.getElementById("index")
+  hor=document.getElementById("hor")
+  wdh.addEventListener("input",()=>{
+   rect.style.width=Number(wdh.value)+"px"
+   nmwdh.innerHTML="w:"+wdh.value
+   wdh.style.accentColor="red"
+   nmwdh.style.color="red"
+})
+hgt.addEventListener('input',()=>{
+    rect.style.height=Number(hgt.value)+"px"
+    nmhgt.innerHTML="h:"+hgt.value
+    hgt.style.accentColor="lightblue"
+   nmhgt.style.color="lightblue"
+})
+bbb.addEventListener("input",()=>{
+   rect.style.top=Number(bbb.value)+"px"
+   nmtop.innerHTML=`t:${Number(bbb.value)-140}`
+  bbb.style.accentColor="yellow"
+   nmtop.style.color="yellow"
+})
+left.addEventListener('input',()=>{
+    rect.style.left=Number(left.value)+"px"
+    nmlft.innerHTML="l:"+left.value
+    left.style.accentColor="green"
+   nmlft.style.color="green"
+})
+rotate.addEventListener('input',()=>{
+    rect.style.transform=`rotate(${rotate.value}deg)`
+    nmrot.innerHTML="an:"+rotate.value
+    rotate.style.accentColor="gold"
+   nmrot.style.color="gold"
+})
+index.addEventListener('input',()=>{
+    nmindex.innerHTML="in:"+index.value
+    index.style.accentColor="#fff"
+   nmindex.style.color="#fff"
+})
+numclck=1
+cir.addEventListener("click",()=>{
+    numclck++
+    div.style.borderRadius=50+"px"
+    cir.innerHTML="الادائري"
+if(numclck%2==1){
+    div.style.borderRadius=0
+    cir.innerHTML="دائري"
+}
+})
+
+btn.addEventListener("click",()=>{
+    div=document.createElement("div")
+    div.className="div"
+   div.style.width=wdh.value+"px"
+   div.style.height=hgt.value+"px"
+   div.style.top=bbb.value+"px"
+   div.style.left=left.value+"px"
+  div.style.position="fixed"
+  div.style.transform=`rotate(${rotate.value}deg)`
+  div.style.zIndex=index.value
+  div.style.background="white"
+  hct.appendChild(div)  
+dav= document.querySelectorAll(".div");
+  dav.forEach(dv => {
+    dv.addEventListener("click", () => {
+     dv.style.width=wdh.value+"px"
+   dv.style.height=hgt.value+"px"
+   dv.style.top=bbb.value+"px"
+   dv.style.left=left.value+"px"
+  dv.style.position="fixed"
+  dv.style.transform=`rotate(${rotate.value}deg)`
+  dv.style.zIndex=index.value
+ close1.addEventListener("click",()=>{
+  dv.style.background= clr1.value
+})
+close2.addEventListener("click",()=>{
+ dv.style.background=`linear-gradient(135deg, ${clr2.value} 0% , ${clr3.value} 50%)` 
+})
+close3.addEventListener("click",()=>{
+  dv.style.background=`linear-gradient(135deg, ${clr4.value} 0% , ${clr5.value} 33% , ${clr6.value} 66%)`
+}) 
+  
+})  
+})
+})
+close1.addEventListener("click",()=>{
+  div.style.background= clr1.value
+})
+close2.addEventListener("click",()=>{
+ div.style.background=`linear-gradient(135deg, ${clr2.value} 0% , ${clr3.value} 50%)` 
+})
+close3.addEventListener("click",()=>{
+  div.style.background=`linear-gradient(135deg, ${clr4.value} 0% , ${clr5.value} 33% , ${clr6.value} 66%)`
+})
+
+ </script>   
+</body>
+</html>
